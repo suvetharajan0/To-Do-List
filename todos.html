@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <style>
+        .todo-container {
+            width: 300px;
+            margin: 90px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            box-shadow: 0 4 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .todo-container h1 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        #todo-input {
+            width: 80%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        #todo-input:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 6px rgba(76, 175, 80, 0.5);
+        }
+
+        .todo-container button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.4s;
+        }
+
+        .todo-container button:hover {
+            background: #45a049;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #todo-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            margin: 0;
+        }
+
+        .todo-item {
+            padding: 10px;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .todo-item:hover {
+            background: #f1f1f1;
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #888;
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="todo-container">
+        <h1>To-Do List</h1>
+        <h2>welcome</h2>
+        <input type="text" id="todo-input" placeholder="Add Task">
+        <button id="add-btn">Add</button>
+        <ul id="todo-list"></ul>
+    </div>
+    <script>
+        let todoList = document.getElementById('todo-list');
+        let todoInput = document.getElementById('todo-input');
+        let addBtn = document.getElementById('add-btn');
+
+        addBtn.addEventListener('click', addTodo);
+        function addTodo() {
+            let todoText = todoInput.value.trim();
+            if (todoText) {
+                let todoItem = document.createElement('li');
+                todoItem.classList.add('todo-item');
+                todoItem.innerHTML = `<span>${todoText}</span>
+               <button onclick="completeTodo(this)">Complete</button>
+               <button onclick="deleteTodo(this)">Delete</button>`;
+                todoList.appendChild(todoItem);
+                todoInput.value = '';
+            }
+        }
+        function completeTodo(todoItem) {
+            todoItem.parentElement.querySelector('span').classList.toggle('completed');
+        }
+        function deleteTodo(todoItem) {
+            todoItem.parentElement.remove();
+
+        }
+
+    </script>
+</body>
+</html>
